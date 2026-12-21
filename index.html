@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4b128f" />
+    <meta name="description" content="A thoughtful place to plan your day." />
+    <title>Today — MyDay</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#today" aria-label="MyDay home"><span class="wordmark-mark" aria-hidden="true"></span>MyDay</a>
+        <button class="avatar" type="button" aria-label="Account">S</button>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <section class="greeting" aria-labelledby="page-title">
+          <p class="eyebrow" id="today-date"></p>
+          <h1 id="page-title">Today</h1>
+          <p class="intro">A little space to focus on what matters.</p>
+        </section>
+
+        <section class="focus-section" aria-labelledby="focus-heading">
+          <div class="section-heading">
+            <h2 id="focus-heading">Your focus</h2>
+            <span class="focus-count" id="focus-count">0 tasks</span>
+            <button class="folder-add" type="button" data-open-folder>+ Folder</button>
+          </div>
+          <div class="folder-filters" id="folder-filters" aria-label="Filter tasks by folder"></div>
+          <div class="empty-state" id="empty-state">
+            <span class="empty-sun" aria-hidden="true">✳</span>
+            <h3>Make room for a good day</h3>
+            <p>Add a task when you’re ready. We’ll help you keep the list manageable.</p>
+            <button class="text-action" type="button" data-open-add>Add your first task <span aria-hidden="true">↗</span></button>
+          </div>
+          <ul class="task-list" id="task-list" aria-live="polite"></ul>
+        </section>
+
+        <aside class="gentle-note">
+          <span class="note-mark" aria-hidden="true">✦</span>
+          <p>Plans can change. Anything unfinished can find a new place tomorrow.</p>
+        </aside>
+      </main>
+
+      <button class="add-button" type="button" data-open-add><span aria-hidden="true">+</span><span>Add task</span></button>
+
+      <nav class="bottom-nav" aria-label="Task views">
+        <button class="nav-item active" type="button" data-view="Today" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M8 2.8v3.4M16 2.8v3.4M3.5 9.5h17M8 13h2M14 13h2M8 16.5h2"/></svg><span>Today</span>
+        </button>
+        <button class="nav-item" type="button" data-view="Rota">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/><circle cx="8" cy="6.5" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="10" cy="17.5" r="1.5"/></svg><span>Rota</span>
+        </button>
+        <button class="nav-item" type="button" data-view="Deadline">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Deadline</span>
+        </button>
+        <button class="nav-item" type="button" data-view="Waiting">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14M5 19.5h14M6 4.5c0 4.5 6 4.5 6 7.5s-6 3-6 7.5M18 4.5c0 4.5-6 4.5-6 7.5s6 3 6 7.5"/></svg><span>Waiting</span>
+        </button>
+        <button class="nav-item" type="button" data-view="Scheduled">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M6 16V9l6-5 6 5v7M9 16v-4h6v4"/></svg><span>Scheduled</span>
+        </button>
+      </nav>
+    </div>
+
+    <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+      <form id="task-form">
+        <div class="dialog-heading"><div><p class="eyebrow">A fresh start</p><h2 id="dialog-title">Add a task</h2></div><button class="close-button" type="button" aria-label="Close dialog" data-close-add>×</button></div>
+        <label for="task-title">What needs doing?</label>
+        <input id="task-title" name="title" type="text" placeholder="e.g. Send the project update" required maxlength="120" />
+        <fieldset class="task-type-fieldset">
+          <legend>How should we keep track of it?</legend>
+          <div class="task-type-options">
+            <button class="task-type-button" type="button" data-task-mode="scheduled"><span class="task-type-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><span>Schedule</span></button>
+            <button class="task-type-button" type="button" data-task-mode="repeating"><span class="task-type-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 8a7.5 7.5 0 0 0-13-2L4 8m0-4v4h4M5 16a7.5 7.5 0 0 0 13 2l2-2m0 4v-4h-4"/></svg></span><span>Repeat</span></button>
+            <button class="task-type-button" type="button" data-task-mode="deadline"><span class="task-type-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4m8-4v4M4 9h16m-11 5 2 2 4-4"/></svg></span><span>Complete by</span></button>
+            <button class="task-type-button" type="button" data-task-mode="waiting"><span class="task-type-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM12 4v9m-4-4 4 4 4-4"/></svg></span><span>Whenever</span></button>
+          </div>
+        </fieldset>
+        <div class="task-mode-details" id="task-mode-details" hidden>
+          <div class="mode-date-field" id="scheduled-fields" hidden>
+            <label for="scheduled-date">Choose a date</label>
+            <input id="scheduled-date" name="scheduledDate" type="date" />
+          </div>
+          <div class="mode-date-field" id="deadline-fields" hidden>
+            <label for="deadline-date">Complete by</label>
+            <input id="deadline-date" name="completeBy" type="date" />
+          </div>
+          <div id="repeat-fields" hidden>
+            <label for="repeat-frequency">Repeats</label>
+            <select id="repeat-frequency" name="repeatFrequency">
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly on</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+              <option value="everyDays">Every X days</option>
+              <option value="everyWeeks">Every X weeks</option>
+            </select>
+            <div class="weekday-options" id="weekday-options" hidden>
+              <label><input type="checkbox" name="repeatDay" value="Mon" /> Mon</label>
+              <label><input type="checkbox" name="repeatDay" value="Tue" /> Tue</label>
+              <label><input type="checkbox" name="repeatDay" value="Wed" /> Wed</label>
+              <label><input type="checkbox" name="repeatDay" value="Thu" /> Thu</label>
+              <label><input type="checkbox" name="repeatDay" value="Fri" /> Fri</label>
+              <label><input type="checkbox" name="repeatDay" value="Sat" /> Sat</label>
+              <label><input type="checkbox" name="repeatDay" value="Sun" /> Sun</label>
+            </div>
+            <div class="repeat-date-fields" id="monthly-fields" hidden>
+              <label for="monthly-day">On day</label>
+              <select id="monthly-day" name="monthlyDay"></select>
+            </div>
+            <div class="repeat-date-fields" id="yearly-fields" hidden>
+              <label for="yearly-month">Every year on</label>
+              <div class="yearly-date-selects"><select id="yearly-month" name="yearlyMonth" aria-label="Month"></select><select id="yearly-day" name="yearlyDay" aria-label="Day"></select></div>
+            </div>
+            <div class="repeat-interval-fields" id="interval-fields" hidden>
+              <label for="repeat-interval">Every</label>
+              <div class="interval-input"><input id="repeat-interval" name="repeatInterval" type="number" min="1" max="365" value="2" /><span id="interval-unit">days</span></div>
+            </div>
+          </div>
+          <p class="mode-error" id="mode-error" role="alert" hidden></p>
+          <button class="submit-button" type="submit">Add task <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="task-dialog folder-dialog" id="folder-dialog" aria-labelledby="folder-dialog-title">
+      <form id="folder-form">
+        <div class="dialog-heading"><div><p class="eyebrow">Keep things together</p><h2 id="folder-dialog-title">New folder</h2></div><button class="close-button" type="button" aria-label="Close dialog" data-close-folder>×</button></div>
+        <label for="folder-name">Folder name</label>
+        <input id="folder-name" name="name" type="text" placeholder="e.g. Home projects" required maxlength="40" />
+        <p class="folder-error" id="folder-error" role="alert" hidden></p>
+        <button class="submit-button" type="submit">Create folder <span aria-hidden="true">→</span></button>
+      </form>
+    </dialog>
+  </body>
+</html>
