@@ -471,7 +471,6 @@ function addTodaySuggestion(task) {
 document.querySelectorAll('[data-open-add]').forEach((button) => button.addEventListener('click', () => {
   resetTaskForm();
   taskDialog.showModal();
-  titleInput.focus();
 }));
 document.querySelector('[data-close-add]').addEventListener('click', () => taskDialog.close());
 taskDialog.addEventListener('click', (event) => { if (event.target === taskDialog) taskDialog.close(); });
