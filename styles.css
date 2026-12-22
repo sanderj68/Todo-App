@@ -472,6 +472,9 @@ body {
   .task-type-options { gap: 7px; }
   .task-type-button { gap: 7px; padding: 0 9px; font-size: 10px; }
   .task-dialog { padding: 23px; }
+  /* iOS Safari zooms the page when a focused form control uses text under 16px. */
+  .task-dialog input:not([type='checkbox']):not([type='radio']),
+  .task-dialog select { font-size: 16px; }
   .task-actions { justify-content: flex-start; }
   .task-action { padding: 7px 11px; }
   .app-shell { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
