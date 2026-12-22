@@ -26,13 +26,14 @@
 body {
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background:
     radial-gradient(ellipse at 14% 4%, rgba(218, 211, 255, .2), transparent 34rem),
     radial-gradient(ellipse at 88% 32%, rgba(205, 238, 233, .16), transparent 35rem),
     #f8f7fc;
 }
-.app-shell { min-height: 100vh; padding-bottom: 104px; }
+.app-shell { min-height: 100vh; min-height: 100dvh; padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 .topbar {
   height: 74px;
   padding: 0 clamp(22px, 7vw, 104px);
@@ -452,13 +453,19 @@ body {
 
 @media (max-width: 560px) {
   .topbar { height: 62px; padding: 0 21px; }
-  .main-content { padding: 49px 23px 0; }
-  .greeting { margin-bottom: 37px; }
-  .focus-section { padding: 18px 14px 14px; border-radius: 18px; }
-  .empty-state { padding: 52px 10px 47px; }
-  .add-button { right: 20px; bottom: 88px; }
-  .bottom-nav { height: 68px; justify-content: space-around; gap: 0; padding-right: 7px; padding-left: 7px; }
-  .nav-item { min-width: 46px; padding-right: 5px; padding-left: 5px; font-size: 9px; }
+  .main-content { width: 100%; max-width: 720px; padding: 27px 18px 0; }
+  .greeting { margin-bottom: 20px; }
+  .greeting h1 { font-size: clamp(36px, 10vw, 46px); letter-spacing: -2px; }
+  .eyebrow { margin-bottom: 8px; }
+  .intro { margin-top: 7px; font-size: 13px; line-height: 1.5; }
+  .focus-section { width: 100%; max-width: none; padding: 15px 12px 12px; border-radius: 18px; }
+  .section-heading { gap: 8px; padding-bottom: 11px; }
+  .empty-state { padding: 28px 8px 24px; }
+  .empty-state h3 { margin-top: 12px; }
+  .text-action { margin-top: 12px; }
+  .add-button { right: 16px; bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .bottom-nav { height: calc(64px + env(safe-area-inset-bottom)); justify-content: space-between; gap: 0; padding: 4px max(5px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(5px, env(safe-area-inset-left)); }
+  .nav-item { min-width: 0; flex: 1 1 0; padding: 4px 2px; font-size: 9px; }
   .nav-item svg { width: 20px; height: 20px; }
   .gentle-note { max-width: 100%; }
   .folder-add { font-size: 10px; }
@@ -467,6 +474,10 @@ body {
   .task-dialog { padding: 23px; }
   .task-actions { justify-content: flex-start; }
   .task-action { padding: 7px 11px; }
+  .app-shell { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .task-row { min-width: 0; gap: 9px; padding: 12px 10px; }
+  .task-title { min-width: 0; overflow-wrap: anywhere; }
+  .task-kind { max-width: 100%; margin-left: 0; white-space: normal; overflow-wrap: anywhere; }
 }
 
 @media (prefers-reduced-motion: reduce) {
